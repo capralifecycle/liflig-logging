@@ -7,7 +7,7 @@
   <parent>
     <groupId>no.liflig</groupId>
     <artifactId>kotlin-parent</artifactId>
-    <version>3.20260718.024935</version>
+    <version>3.20261203.075603</version>
     <!-- Empty relativePath to not resolve locally https://stackoverflow.com/a/6006098 -->
     <relativePath/>
   </parent>
@@ -31,18 +31,18 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-    <kotlin.version>2.4.10</kotlin.version>
+    <kotlin.version>2.4.21</kotlin.version>
     <java.version>11</java.version>
 
     <!-- Logging -->
     <liflig-logging.version>3.local-SNAPSHOT</liflig-logging.version>
-    <slf4j.version>2.0.18</slf4j.version>
+    <slf4j.version>2.0.20</slf4j.version>
 
     <!-- Serialization -->
-    <kotlinx-serialization.version>1.11.0</kotlinx-serialization.version>
+    <kotlinx-serialization.version>1.13.0</kotlinx-serialization.version>
 
     <!-- Testing -->
-    <kotest.version>6.2.2</kotest.version>
+    <kotest.version>6.2.7</kotest.version>
 
     <!-- Maven plugins -->
     <required-maven-version>3.6.3</required-maven-version>
@@ -109,6 +109,13 @@
       <artifactId>kotest-assertions-core-jvm</artifactId>
       <version>${kotest.version}</version>
       <scope>test</scope>
+      <exclusions>
+        <!-- kotlinx-coroutines and kotlin-stdlib use different versions of this artifact, which fails requireUpperBoundDeps -->
+        <exclusion>
+          <groupId>org.jetbrains</groupId>
+          <artifactId>annotations</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
   </dependencies>
 
